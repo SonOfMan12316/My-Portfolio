@@ -11,6 +11,11 @@ export const socialMedia = [
     link: 'https://www.linkedin.com/in/charles-emanyo-a56457233',
   },
   {
+    name: 'x',
+    color: 'slate',
+    link: 'https://x.com/mancyDev',
+  },
+  {
     name: 'github',
     color: 'slate',
     link: 'https://github.com/SonOfMan12316',

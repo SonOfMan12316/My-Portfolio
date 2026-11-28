@@ -803,30 +803,27 @@ button:focus-visible {
   background: #e9e8e3;
   transition: filter 0.3s var(--st-e);
 }
+/* Every tile sits its media whole on the ground rather than cropping it, so
+   a screenshot in a narrow slot still reads as a full screen. `contain` can
+   letterbox against the ground colour, which is the intended look. */
 .st-cover img,
 .st-cover video {
+  position: absolute;
+  inset: 14px;
   display: block;
-  width: 100%;
-  height: 100%;
-  /* Wide app screenshots in a portrait tile: anchor to the top so the
-     product's header stays visible instead of centring on empty chrome. */
-  object-fit: cover;
-  object-position: top center;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  border-radius: 8px;
+  object-fit: contain;
+  object-position: center;
 }
 
-/* Landscape tiles have room to show the whole screen, so inset it on the
-   ground rather than cropping — the reference does the same. */
+/* Wide tiles have more room, so they carry a wider margin on the ground. */
 .st-tile-slot[data-wide] .st-cover img,
 .st-tile-slot[data-wide] .st-cover video {
-  position: absolute;
   inset: 20px;
   width: calc(100% - 40px);
   height: calc(100% - 40px);
-  border-radius: 8px;
-  /* `contain` so portrait phone captures sit whole on the ground instead of
-     being cropped to a sliver by a landscape tile. */
-  object-fit: contain;
-  object-position: center;
 }
 .st-grid:has(.st-tile:hover) .st-tile-slot:not(:has(.st-tile:hover)) .st-cover {
   filter: saturate(0.3) opacity(0.7);
