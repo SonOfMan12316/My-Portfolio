@@ -836,6 +836,15 @@ button:focus-visible {
     radial-gradient(90% 60% at 10% 95%, #c2302f 0%, transparent 60%),
     linear-gradient(180deg, #1c1a1a 0%, #2a1311 30%, #7a1410 62%, #b82a26 100%);
 }
+/* Ember: the app's near-black ground warming into a rust and amber glow,
+   with faint rings echoing the verse card. */
+.st-phone-ground[data-theme='ember'] {
+  background:
+    repeating-radial-gradient(circle at 92% 96%, transparent 0 13%, rgba(255, 214, 170, 0.07) 13% 13.4%),
+    radial-gradient(70% 45% at 92% 100%, #f2a86f 0%, rgba(214, 112, 58, 0.75) 28%, transparent 62%),
+    radial-gradient(85% 55% at 0% 0%, rgba(122, 38, 18, 0.9) 0%, transparent 60%),
+    linear-gradient(170deg, #4a1a0d 0%, #160a06 38%, #0c0a09 58%, #3a1a0e 82%, #8f4320 100%);
+}
 .st-phone-ground::after {
   content: '';
   position: absolute;
@@ -926,6 +935,53 @@ button:focus-visible {
 }
 .st-tile:hover .st-tile-cta i {
   transform: translate(3px, -3px);
+}
+
+.st-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.st-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px 0 11px;
+  border: 1px solid #a6a6a6;
+  border-radius: 9px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  text-transform: none;
+  transition: transform 0.3s var(--st-e), background-color 0.2s var(--st-e);
+}
+.st-store:hover {
+  transform: translateY(-2px);
+  background: #1a1a1a;
+}
+.st-store-icon {
+  width: 24px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.st-store-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+.st-store-text small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.st-store-text strong {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .st-tile-stack {

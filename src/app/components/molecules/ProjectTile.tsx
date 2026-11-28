@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import LoopVideo from '../motion/LoopVideo'
 import LoopToggle from '../motion/LoopToggle'
+import StoreBadges from './StoreBadges'
 import { useIntersect } from '@/hooks/useIntersect'
 import { mergeClassNames } from '@/utils/classNames'
 import type { SlotPlacement } from '@/utils/workGrid'
@@ -31,6 +32,8 @@ export default function ProjectTile({
   const { gc, mt, ar, side, wide, row } = placement
 
   const caption = project.tagline ?? firstSentence(project.about)
+  // Mobile apps with no web link send the cover to the store listing instead.
+  const href = project.link || project.appStore || project.playStore || undefined
 
   return (
     <li
@@ -47,7 +50,7 @@ export default function ProjectTile({
     >
       <article className="st-tile">
         <a
-          href={project.link}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className="st-tile-link"
@@ -59,7 +62,10 @@ export default function ProjectTile({
 
           <div className="st-cover" style={{ ['--ar' as string]: ar }}>
             {project.phoneMockup ? (
-              <div className="st-phone-ground">
+              <div
+                className="st-phone-ground"
+                data-theme={project.mockupTheme ?? 'red'}
+              >
                 <div className="st-phone">
                   <span className="st-phone-island" aria-hidden="true" />
                   <img
@@ -94,10 +100,12 @@ export default function ProjectTile({
             {project.categories.join(' · ')}
           </span>
           <span className="st-tile-cta">
-            <a href={project.link} target="_blank" rel="noopener noreferrer">
-              Live <i aria-hidden="true">↗</i>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            {project.link && (
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                Live <i aria-hidden="true">↗</i>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
             {project.github && (
               <a
                 href={project.github}
@@ -110,6 +118,12 @@ export default function ProjectTile({
             )}
           </span>
         </div>
+
+        <StoreBadges
+          appStore={project.appStore}
+          playStore={project.playStore}
+          title={project.title}
+        />
 
         <p className="st-tile-stack">{project.technologies.join(', ')}</p>
       </article>
