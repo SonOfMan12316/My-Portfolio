@@ -59,7 +59,10 @@ export default function ProjectTile({
 
           <div className="st-cover" style={{ ['--ar' as string]: ar }}>
             {project.phoneMockup ? (
-              <div className="st-phone-ground">
+              <div
+                className="st-phone-ground"
+                data-theme={project.mockupTheme ?? 'red'}
+              >
                 <div className="st-phone">
                   <span className="st-phone-island" aria-hidden="true" />
                   <img
