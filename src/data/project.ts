@@ -24,6 +24,7 @@ export const projects = [
       'A booking platform I built for a cat café in Surulere, Lagos. Customers book timed visits and co-working days online and pay when they book, while an admin dashboard lets staff manage sessions, bookings and availability. I built the whole product: the marketing site, the booking flow, online payments, authentication with an admin role, and the database.',
     technologies: ['Next.js', 'Neon', 'Prisma', 'Paystack'],
     image: '/projects/femi-and-ifeoma.webp',
+    video: '/projects/femi-and-ifeoma.mp4',
     link: 'https://femi-and-ifeoma.vercel.app/',
     categories: ['In progress', 'Product', 'Web', 'Full Stack'],
     featured: false,
