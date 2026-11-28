@@ -13,6 +13,8 @@ export interface ProjectInterface {
   featured?: boolean
   liveOnMobile?: boolean
   video?: string
+  /** Show `image` as an app screenshot inside a phone frame on a gradient ground. */
+  phoneMockup?: boolean
   appStore?: string
   playStore?: string
 }
@@ -63,10 +65,8 @@ export const projects = [
       'Redis',
       'Firebase',
     ],
-    image:
-      'https://res.cloudinary.com/dolawuzw6/video/upload/so_0,f_jpg,q_auto/v1782310277/Kinnected_jegccg.jpg',
-    video:
-      'https://res.cloudinary.com/dolawuzw6/video/upload/v1782310277/Kinnected_jegccg.mp4',
+    image: '/projects/kinnected.webp',
+    phoneMockup: true,
     link: '',
     liveOnMobile: true,
     appStore: 'https://apps.apple.com/sg/app/kinnected-app/id6758304487',
