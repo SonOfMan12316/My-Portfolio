@@ -27,13 +27,15 @@ export const projects: ProjectInterface[] = [
     tagline: 'A church community app for small and mid-sized churches across Africa.',
     about:
       'Fellowr helps people stay close to their church community from their phone. Members find and follow their church, read its posts and announcements, register and pay for events, and give securely through Paystack. The Bible is built in too, with a Verse of the Day every morning and the church\'s own daily devotional delivered at the hour each member chooses. Church leaders can set up their organisation on the app so members can find them and stay engaged.',
-    technologies: ['Paystack'],
+    technologies: ['React Native', 'Paystack'],
     image: '/projects/fellowr.webp',
     phoneMockup: true,
     mockupTheme: 'ember',
     link: '',
     liveOnMobile: true,
-    categories: ['Production', 'Mobile'],
+    appStore: 'https://apps.apple.com/ng/app/fellowr-your-church-app/id6761137015',
+    playStore: 'https://play.google.com/store/apps/details?id=app.famverse.fellowr',
+    categories: ['Production', 'Mobile', 'Full Stack'],
     featured: false,
   },
   {

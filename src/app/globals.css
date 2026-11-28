@@ -937,6 +937,53 @@ button:focus-visible {
   transform: translate(3px, -3px);
 }
 
+.st-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.st-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px 0 11px;
+  border: 1px solid #a6a6a6;
+  border-radius: 9px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  text-transform: none;
+  transition: transform 0.3s var(--st-e), background-color 0.2s var(--st-e);
+}
+.st-store:hover {
+  transform: translateY(-2px);
+  background: #1a1a1a;
+}
+.st-store-icon {
+  width: 24px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.st-store-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+.st-store-text small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.st-store-text strong {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .st-tile-stack {
   margin-top: 6px;
   color: var(--st-m);
