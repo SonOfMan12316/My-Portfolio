@@ -58,7 +58,19 @@ export default function ProjectTile({
           </div>
 
           <div className="st-cover" style={{ ['--ar' as string]: ar }}>
-            {project.video ? (
+            {project.phoneMockup ? (
+              <div className="st-phone-ground">
+                <div className="st-phone">
+                  <span className="st-phone-island" aria-hidden="true" />
+                  <img
+                    src={project.image}
+                    alt={`${project.title} app screen`}
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            ) : project.video ? (
               <LoopVideo
                 id={videoId}
                 src={project.video}
