@@ -7,13 +7,22 @@ import { socialMedia } from '@/data/social-media'
 
 const WORDMARK = 'Emanyo Charles'
 const EMAIL = 'emanyocharles40@gmail.com'
+const RESUME =
+  'https://drive.google.com/file/d/1BzhQmrKkA8jGAPoCWFqdEdOuRtcZP_HC/view'
 
-const LINKS = socialMedia
-  .filter((s) => ['linkedin', 'github'].includes(s.name))
-  .map((s) => ({
-    label: s.name === 'linkedin' ? 'LinkedIn' : 'GitHub',
-    href: s.link,
-  }))
+// The footer row reads LinkedIn · X · GitHub · Resume — labels only, no URLs.
+const LABELS: Record<string, string> = {
+  linkedin: 'LinkedIn',
+  x: 'X',
+  github: 'GitHub',
+}
+
+const LINKS = [
+  ...socialMedia
+    .filter((s) => s.name in LABELS)
+    .map((s) => ({ label: LABELS[s.name], href: s.link })),
+  { label: 'Resume', href: RESUME },
+]
 
 export default function Footer() {
   const { ref, isIn } = useIntersect<HTMLDivElement>({ threshold: 0.2 })
