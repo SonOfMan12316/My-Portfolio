@@ -19,6 +19,27 @@ export interface ProjectInterface {
 
 export const projects = [
   {
+    title: 'Fémi & Ifeoma Cat Café',
+    about:
+      'A booking platform I built for a cat café in Surulere, Lagos. Customers book timed visits and co-working days online and pay when they book, while an admin dashboard lets staff manage sessions, bookings and availability. I built the whole product: the marketing site, the booking flow, online payments, authentication with an admin role, and the database.',
+    technologies: ['Next.js', 'Neon', 'Prisma', 'Paystack'],
+    image: '/projects/femi-and-ifeoma.webp',
+    link: 'https://femi-and-ifeoma.vercel.app/',
+    categories: ['In progress', 'Product', 'Web', 'Full Stack'],
+    featured: false,
+  },
+  {
+    title: 'Mizar Eridanus Group',
+    about:
+      'Websites for Mizar Eridanus Holdings, a Lagos-based group with businesses in energy, food and consumer goods, and home services. I built the group site and the sites for three of its companies: Mizar Eridanus Energy for fuel supply and distribution, Mizar Amazing Foods for food and beverage products, and Handyman Services Nigeria for home repair and maintenance with online booking.',
+    technologies: ['WordPress', 'Cloudflare Workers'],
+    image: '/projects/mizar-eridanus.webp',
+    video: '/projects/mizar-eridanus.mp4',
+    link: 'https://mizareridanus.com',
+    categories: ['Production', 'Web'],
+    featured: false,
+  },
+  {
     title: 'IntelliQuest',
     about:
       'IntelliQuest is a school management and AI learning platform I built for Nigerian secondary schools. Schools use it to run academics, fees, and exams; students use it to prep for JAMB, WAEC, and NECO with an AI tutor called Clara. The tricky part was shipping two separate products from one codebase: a B2B school portal and a B2C study app, without them stepping on each other.',
